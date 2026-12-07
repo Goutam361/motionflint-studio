@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#f8f8f5">
+  <title>Motionflint — Independent Editing Studio</title>
+  <meta name="description" content="Brand films, creator reels, Hinglish captions and animated explainers from Motionflint. Watch the reel or propose a time to meet.">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="font" href="assets/instrument-serif.woff2" type="font/woff2" crossorigin>
+  <link rel="preload" as="image" href="assets/redline.webp">
+  <link rel="stylesheet" href="style.css?v=timeline2">
+  <script src="studio.js?v=timeline2" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#content">Skip to content</a>
+  <header class="topbar">
+    <div class="nav-shell">
+      <a class="brand" href="#top" aria-label="Motionflint home"><img src="assets/mark.svg" width="37" height="34" alt=""><span>Motionflint<span class="brand-period">.</span></span></a>
+      <nav class="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">About me</a><a href="#meeting">Request a meeting</a></nav>
+      <div class="nav-end"><a class="button nav-cta" href="#contact" data-brief>Start a project</a><button class="menu-button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button></div>
+    </div>
+    <nav id="mobile-nav" hidden aria-label="Mobile navigation"><a href="#work">Work</a><a href="#services">Services</a><a href="#studio">About me</a><a href="#meeting">Request a meeting</a></nav>
+  </header>
+  <main id="content">
+    <section class="hero" id="top" aria-labelledby="intro-title">
+      <img class="hero-image" src="assets/redline.webp" alt="A vermilion race car sweeping around a track at dusk" width="1800" height="900" fetchpriority="high">
+      <div class="hero-shade"></div>
+      <div class="hero-body">
+        <div class="eyebrow hero-eyebrow"><span class="splice-ticks" aria-hidden="true"><i></i><i></i><i></i></span>Independent editing studio</div>
+        <h1 id="intro-title">Stories in<br><em>motion.</em></h1>
+        <p>We cut brand films, music videos and social edits<br class="desktop-break"> with rhythm, texture and feeling.</p>
+        <button class="button reel-button" data-reel><span class="triangle" aria-hidden="true"></span>Watch concept reel</button>
+      </div>
+      <div class="hero-caption"><span class="viewfinder" aria-hidden="true"></span><span>In frame <b>/</b> <strong data-frame-title>Redline</strong></span></div>
+      <div class="hero-switch" role="group" aria-label="Featured film stills"><span class="slide-count" aria-live="polite"><b data-current>01</b> / 03</span><button class="round-control prev" aria-label="Previous film still"></button><button class="round-control next" aria-label="Next film still"></button></div>
+    </section>
+
+    <section class="section work-section" id="work" aria-labelledby="work-title">
+      <div class="work-head">
+        <div><div class="eyebrow section-label"><span class="section-dash"></span>Goutam’s portfolio</div><h2 id="work-title">Selected work.</h2></div>
+        <div class="filters edit-filters" role="group" aria-label="Filter portfolio videos"><button type="button" data-edit-filter="featured" aria-pressed="true">Featured</button><button type="button" data-edit-filter="all" aria-pressed="false">All 12 edits</button><button type="button" data-edit-filter="product" aria-pressed="false">Product stories</button><button type="button" data-edit-filter="explainer" aria-pressed="false">Explainers</button><button type="button" data-edit-filter="creator" aria-pressed="false">Creator &amp; BTS</button></div>
+      </div>
+      <div class="edit-grid">
+          <article class="edit-card" data-edit-group="explainer" data-featured>
+            <a class="project-link edit-link" href="assets/work/home-loan.mp4" data-note="A spoken explanation of loan repayments, illustrated with figures and comparison graphics.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/home-loan-480.webp 480w, assets/work/covers/home-loan-1080.webp 1080w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="1080" height="1350"><img src="assets/work/home-loan.webp?v=2" width="1080" height="1920" loading="lazy" alt=""></picture><span class="clip-duration">0:52</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>The home loan edit</h3><span>Explainer</span></div>
+            </a>
+            <a class="timeline-link" href="#edit-timeline">See the editing timeline &rarr;</a>
+          </article>
+          <article class="edit-card" data-edit-group="explainer" data-featured>
+            <a class="project-link edit-link" href="assets/work/coindcx-bitcoin.mp4" data-note="Bitcoin metrics explained with charts, captions and presenter footage. Edited for the CoinDCX project through Clipsby.">
+              <div class="poster edit-poster">
+                <picture><source srcset="assets/work/covers/coindcx-bitcoin-480.webp 480w, assets/work/covers/coindcx-bitcoin-1080.webp 1080w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="1080" height="1350"><img src="assets/work/coindcx-bitcoin.webp" width="1080" height="1920" loading="lazy" alt=""></picture>
+                <span class="clip-duration">1:59</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span>
+              </div>
+              <div class="edit-caption"><h3>CoinDCX on Bitcoin</h3><span>Explainer</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="creator" data-featured>
+            <a class="project-link edit-link" href="assets/work/saloni-mba.mp4" data-note="Graduation footage, headline clippings and on-screen type frame Saloni Srivastava’s question about the price of an MBA. Edited through Clipsby.">
+              <div class="poster edit-poster">
+                <picture><source srcset="assets/work/covers/saloni-mba-480.webp 480w, assets/work/covers/saloni-mba-1080.webp 1080w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="1080" height="1350"><img src="assets/work/saloni-mba.webp" width="1080" height="1920" loading="lazy" alt=""></picture>
+                <span class="clip-duration">0:58</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span>
+              </div>
+              <div class="edit-caption"><h3>Saloni on the cost of an MBA</h3><span>Creator reel · Saloni Srivastava</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="creator" data-featured>
+            <a class="project-link edit-link" href="assets/work/caption-cut.mp4?v=2" data-note="A short portrait-format study in type placement and timing.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/caption-cut-480.webp 480w, assets/work/covers/caption-cut-720.webp 720w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="720" height="900"><img src="assets/work/caption-cut.webp?v=2" width="720" height="1280" loading="lazy" alt=""></picture><span class="clip-duration">0:05</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>Five-second caption cut</h3><span>Creator reel · Sample 2</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="explainer" data-featured>
+            <a class="project-link edit-link" href="assets/work/money-checklist.mp4" data-note="A talking-head edit with Hinglish captions and on-screen graphics for each money habit.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/money-checklist-480.webp 480w, assets/work/covers/money-checklist-1080.webp 1080w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="1080" height="1350"><img src="assets/work/money-checklist.webp?v=2" width="1080" height="1920" loading="lazy" alt=""></picture><span class="clip-duration">1:11</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>Money checklist</h3><span>Explainer</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="product" data-featured>
+            <a class="project-link edit-link" href="assets/work/periodwear.mp4" data-note="A conversational product edit that moves from the speaker to close-ups of the fabric.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/periodwear-480.webp 480w, assets/work/covers/periodwear-1080.webp 1080w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="1080" height="1350"><img src="assets/work/periodwear.webp?v=2" width="1080" height="1920" loading="lazy" alt=""></picture><span class="clip-duration">0:32</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>Periodwear, explained</h3><span>Product story</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="creator" data-featured>
+            <a class="project-link edit-link" href="assets/work/city-story.mp4" data-note="A city walk intercut with documents and location footage.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/city-story-480.webp 480w, assets/work/covers/city-story-1080.webp 1080w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="1080" height="1350"><img src="assets/work/city-story.webp?v=2" width="1080" height="1920" loading="lazy" alt=""></picture><span class="clip-duration">1:07</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>A building’s backstory</h3><span>Creator reel</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="product" data-featured>
+            <a class="project-link edit-link" href="assets/work/haircare.mp4" data-note="A split-screen routine pairing a parent’s narration with haircare demonstrations.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/haircare-480.webp 480w, assets/work/covers/haircare-720.webp 720w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="720" height="900"><img src="assets/work/haircare.webp?v=2" width="720" height="1280" loading="lazy" alt=""></picture><span class="clip-duration">0:44</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>The haircare routine</h3><span>Product story</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="creator">
+            <a class="project-link edit-link" href="assets/work/factory-visit.mp4" data-note="A visit to the production floor, following the people behind the process.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/factory-visit-480.webp 480w, assets/work/covers/factory-visit-1080.webp 1080w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="1080" height="1350"><img src="assets/work/factory-visit.webp?v=2" width="1080" height="1920" loading="lazy" alt=""></picture><span class="clip-duration">1:21</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>Inside the factory</h3><span>Behind the scenes</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="product">
+            <a class="project-link edit-link" href="assets/work/hydration.mp4" data-note="A gym-floor introduction, product close-ups and captions timed to the presenter.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/hydration-480.webp 480w, assets/work/covers/hydration-720.webp 720w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="720" height="900"><img src="assets/work/hydration.webp?v=2" width="720" height="1280" loading="lazy" alt=""></picture><span class="clip-duration">0:49</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>Hydration in training</h3><span>Product story</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="product">
+            <a class="project-link edit-link" href="assets/work/textiles.mp4" data-note="A tour of prints and fabrics, from the festival opening to the shop floor.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/textiles-480.webp 480w, assets/work/covers/textiles-1080.webp 1080w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="1080" height="1350"><img src="assets/work/textiles.webp?v=2" width="1080" height="1920" loading="lazy" alt=""></picture><span class="clip-duration">0:28</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>Festival textiles</h3><span>Product story</span></div>
+            </a>
+          </article>
+          <article class="edit-card" data-edit-group="explainer">
+            <a class="project-link edit-link" href="assets/work/fish-maw.mp4" data-note="A presenter-led explainer that cuts between narration and detail footage.">
+              <div class="poster edit-poster"><picture><source srcset="assets/work/covers/fish-maw-480.webp 480w, assets/work/covers/fish-maw-1080.webp 1080w" sizes="(max-width: 760px) 45vw, (min-width: 1778px) 380px, 22vw" width="1080" height="1350"><img src="assets/work/fish-maw.webp?v=2" width="1080" height="1920" loading="lazy" alt=""></picture><span class="clip-duration">1:14</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
+              <div class="edit-caption"><h3>The fish maw story</h3><span>Explainer</span></div>
+            </a>
+          </article>
+      </div>
+      <section class="timeline-feature" id="edit-timeline" aria-labelledby="timeline-title">
+        <header class="timeline-heading">
+          <div class="eyebrow"><span class="splice-ticks" aria-hidden="true"><i></i><i></i><i></i></span>Behind the edit</div>
+          <h2 id="timeline-title">The home loan <em>timeline.</em></h2>
+          <p>See how the captions and repayment charts line up with the finished reel.</p>
+        </header>
+        <div class="timeline-screen">
+          <video controls playsinline preload="none" width="1920" height="1036" poster="assets/work/home-loan-timeline.webp" aria-labelledby="timeline-title" src="assets/work/home-loan-timeline.mp4"></video>
+          <button hidden type="button" class="timeline-play" aria-label="Play the home loan editing timeline">
+            <span class="timeline-play-icon" aria-hidden="true">&#9654;</span>
+            Watch the timeline <small>0:53</small>
+          </button>
+        </div>
+      </section>
+    </section>
+
+    <section class="brand-section section" id="brands" aria-labelledby="brands-title">
+      <div class="brand-heading">
+        <h2 id="brands-title">Brands &amp; creators.</h2>
+        <button class="brand-motion" type="button" aria-controls="brand-strip" hidden>Pause scroll</button>
+      </div>
+      <p class="brand-credit">These projects came to me through the teams I worked with. I handled the editing from raw footage to final delivery.</p>
+      <div class="brand-strip" id="brand-strip" role="region" aria-labelledby="brands-title">
+        <div class="brand-row">
+          <a class="brand-tile" href="https://www.instagram.com/smartcommercebyamazon/?hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/brands/smartbiz.png" loading="lazy" alt="SmartBiz by Amazon" width="180" height="72"></a>
+          <a class="brand-tile" href="https://fyers.in/" target="_blank" rel="noopener noreferrer"><img src="assets/brands/fyers.svg" loading="lazy" alt="FYERS" width="180" height="72"></a>
+          <a class="brand-tile" href="https://www.clipsby.com/4xh2" target="_blank" rel="noopener noreferrer" aria-label="View the CoinDCX project on Clipsby"><img class="coindcx-logo" src="assets/brands/coindcx.png" loading="lazy" alt="CoinDCX" width="584" height="174"></a>
+          <a class="brand-tile" href="https://www.instagram.com/reel/DdlxPiEiOTI/?hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/brands/mahina.png" loading="lazy" alt="Mahina" width="180" height="72"></a>
+          <a class="brand-tile" href="https://www.instagram.com/avimeeherbal/?hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/brands/avimee.png" loading="lazy" alt="Avimee Herbal" width="180" height="72"></a>
+          <a class="brand-tile" href="https://www.instagram.com/littleritualsindia/?hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/brands/little-rituals.svg" loading="lazy" alt="Little Rituals" width="180" height="72"></a>
+          <a class="brand-tile" href="https://www.instagram.com/upandrun_in/?hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/brands/upandrun.png" loading="lazy" alt="UP&amp;RUN" width="180" height="72"></a>
+          <a class="brand-tile" href="https://www.instagram.com/theliving.co_/?hl=en" target="_blank" rel="noopener noreferrer"><img src="assets/brands/theliving.png" loading="lazy" alt="The Living Co." width="180" height="72"></a>
+          <a class="brand-tile" href="https://www.instagram.com/p/DgFeaXqif3" target="_blank" rel="noopener noreferrer"><span class="creator-name">CA Sakchi Jain</span><small>Creator</small></a>
+          <a class="brand-tile" href="https://www.instagram.com/themoneylancer/" target="_blank" rel="noopener noreferrer"><span class="creator-name">The Moneylancer</span><small>Creator</small></a>
+        </div>
+      </div>
+    </section>
+
+    <section class="service-section" id="services" aria-labelledby="services-title">
+      <div class="section split-layout">
+        <div><div class="eyebrow section-label"><span class="section-dash"></span>Services</div><h2 id="services-title">In the <br><em>edit suite.</em></h2></div>
+        <div class="service-list">
+          <details open><summary>Creator reels &amp; captions<span class="disclosure"></span></summary><p>We cut talking-head footage around the strongest opening line. Hinglish and English captions follow the speaker’s phrasing, with a spelling and timing pass before the vertical export.</p></details>
+          <details><summary>Finance &amp; data explainers<span class="disclosure"></span></summary><p>A changing number is easier to follow when you can see it move. We pair the voiceover with animated counters, labelled charts and split-screen comparisons, timed to the words that explain them.</p></details>
+          <details><summary>Picture editing<span class="disclosure"></span></summary><p>We shape rushes into a story, finding the right take, the right pause and a pace that holds to the last frame.</p></details>
+          <details><summary>Colour grading<span class="disclosure"></span></summary><p>From balancing shots to building a signature palette, we use colour and contrast to tie the film together.</p></details>
+          <details><summary>Motion &amp; titles<span class="disclosure"></span></summary><p>Title sequences, kinetic type and end cards move in time with the edit and give each release a recognisable identity.</p></details>
+          <details><summary>Sound &amp; finishing<span class="disclosure"></span></summary><p>Dialogue cleanup, music edits, sound design and final mixes, delivered in the aspect ratios your release needs.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="section studio-section" id="studio" aria-labelledby="studio-title">
+      <div class="eyebrow section-label"><span class="section-dash"></span>About me</div>
+      <div class="studio-body">
+        <h2 id="studio-title">Hi, I’m<br><em>Goutam.</em></h2>
+        <div>
+          <p>I spent two and a half years as a video editor at Clipsby. On projects for major brands, the teams I worked with brought in the briefs and I handled the edits. I chose the takes, built the first cut and carried it through graphics, captions and final export.</p>
+          <p>I like finding the detail that makes a story click. In a home loan reel, that was a chart comparing two repayment options. In a talking-head edit, it can be as simple as timing a Hinglish caption to the way someone says a line.</p>
+          <p>Now I’m building Motionflint because I want to try ideas of my own. I want to sit down with the people behind a brief, hear what they’re trying to say, and shape the film with them.</p>
+          <p><a class="personal-link" href="https://www.instagram.com/goutam.one/" target="_blank" rel="noopener noreferrer">My personal Instagram · @goutam.one</a></p>
+        </div>
+      </div>
+    </section>
+    <section class="contact-section" id="contact" aria-labelledby="contact-title">
+      <div class="section contact-inner">
+        <div class="contact-intro">
+          <div class="eyebrow section-label"><span class="section-dash"></span>Work with us</div>
+          <h2 id="contact-title">Your next <em>cut.</em></h2>
+          <p>Have footage, a script or just an idea? Send us your brief, or pick a time to talk it through.</p>
+          <div class="contact-actions">
+            <a href="mailto:goutammohanty438@gmail.com" class="button contact-button" data-brief>Start a project</a>
+            <a class="email-link" href="mailto:goutammohanty438@gmail.com">goutammohanty438@gmail.com</a>
+            <a class="email-link" href="tel:+917853860024">+91 78538 60024</a>
+          </div>
+        </div>
+        <form id="meeting" class="meeting-card" aria-labelledby="meeting-title" method="post" action="https://formsubmit.co/goutammohanty438@gmail.com">
+          <h3 id="meeting-title">Request a meeting.</h3>
+          <p>Choose a time in India Standard Time (UTC+5:30). Goutam will get in touch to confirm.</p>
+          <input type="hidden" name="_subject" value="Motionflint | New meeting request">
+          <input type="hidden" name="Timezone" value="India Standard Time (UTC+05:30)">
+          <fieldset class="meeting-fields" aria-label="Meeting details">
+            <label for="meeting-name">Your name</label>
+            <input id="meeting-name" name="name" autocomplete="name" maxlength="100" placeholder="Name or studio" required>
+            <div class="meeting-contacts">
+              <div><label for="meeting-email">Your email</label><input type="email" id="meeting-email" name="email" autocomplete="email" maxlength="254" placeholder="you@example.com" required></div>
+              <div><label for="meeting-phone">Your phone number</label><input type="tel" id="meeting-phone" name="phone" autocomplete="tel" minlength="7" maxlength="32" placeholder="Include country code" required></div>
+            </div>
+            <div class="meeting-when">
+              <div><label for="meeting-date">Preferred date</label><input type="date" id="meeting-date" name="date" required></div>
+              <div><label for="meeting-time">Preferred time (IST)</label><input type="time" id="meeting-time" name="time" required></div>
+            </div>
+            <label for="meeting-topic">What’s the project? <span>(optional)</span></label>
+            <input id="meeting-topic" name="topic" maxlength="240" placeholder="e.g. A series of Hinglish reels">
+            <button class="button" type="submit">Send meeting request</button>
+          </fieldset>
+          <div class="meeting-feedback" role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+  <footer class="section footer"><a class="brand" href="#top" aria-label="Motionflint home"><img src="assets/mark.svg" width="30" height="28" alt=""><span>Motionflint.</span></a><span>© 2026 Motionflint</span><a href="https://wa.me/917853860024" target="_blank" rel="noopener noreferrer">WhatsApp</a></footer>
+  <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-title"><button class="close-button" aria-label="Close player" data-close></button><div class="film-player"><video controls playsinline preload="none" aria-label="Studio concept film"></video></div><div class="film-details"><div><div class="eyebrow" id="film-type"></div><h2 id="film-title"></h2></div><p id="film-note"></p></div></dialog>
+  <dialog class="brief-dialog" id="brief-dialog" aria-labelledby="brief-title"><button class="close-button" aria-label="Close project enquiry" data-close></button><div class="eyebrow section-label"><span class="section-dash"></span>Project enquiry</div><h2 id="brief-title">Start a <em>project.</em></h2><p>Tell us about your edit. Choose how you’d like to send your brief.</p>
+    <form id="brief-form"><label for="brief-name">Your name</label><input id="brief-name" name="name" autocomplete="name" required maxlength="100" placeholder="Name or studio"><label for="brief-type">Project type</label><select id="brief-type" name="type"><option>Brand film</option><option>Music video</option><option>Social edit</option><option>Talking-head reel &amp; captions</option><option>Finance or data explainer</option><option>Something else</option></select><label for="brief-description">Project details</label><textarea id="brief-description" name="description" rows="3" required maxlength="1600" placeholder="What are you making? Include your timeline if you have one."></textarea><div class="brief-actions"><button class="button" type="submit" value="whatsapp">Open WhatsApp</button><button class="button secondary" type="submit" value="email">Open email</button></div><p class="form-feedback" role="status"></p></form>
+    <a class="meeting-shortcut" href="#meeting">Prefer a call? Request a meeting</a>
+  </dialog>
+</body>
+</html>
