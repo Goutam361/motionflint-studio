@@ -165,13 +165,14 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
 .timeline-play {
   position: absolute; inset: 0; width: 100%; display: flex; justify-content: center;
   align-items: center; gap: 12px; color: white; font-weight: 600;
-  background: linear-gradient(0deg, #10130f60, #10130f42);
+  background: transparent;
   text-shadow: 0 1px 5px #111;
 }
 .timeline-play-icon {
   display: grid; place-items: center; padding-left: 3px; width: 54px; height: 54px;
   background: var(--lime); color: var(--ink); border-radius: 50%; text-shadow: none;
 }
+.timeline-play span:not(.timeline-play-icon), .timeline-play small { background: #151714; border-radius: 4px; padding: 5px 8px; }
 .timeline-play small { border-left: 1px solid #ffffff80; padding-left: 12px; font: .8rem var(--mono); }
 .timeline-play:focus-visible { outline-offset: -5px; outline-color: var(--lime); }
 .timeline-play:hover .timeline-play-icon { background: white; }
