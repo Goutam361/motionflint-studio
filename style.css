@@ -128,10 +128,10 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
 .brand-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
 .brand-motion{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;font-size:.88rem;cursor:pointer}
 .brand-credit{max-width:60ch;margin-bottom:clamp(20px,2.4vw,36px);color:var(--grey)}
-.brand-strip{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--line);border-radius:12px;background:#fff;scrollbar-width:thin}
+.brand-strip{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;border-block:1px solid var(--line);background:#fff;scrollbar-width:none}
 .brand-row{display:flex;flex:none}
 .coindcx-logo{filter:brightness(0)}
-.brand-tile{display:flex;flex:0 0 auto;width:clamp(168px,17vw,245px);min-height:clamp(96px,9vw,140px);align-items:center;justify-content:center;flex-direction:column;padding:17px;border-right:1px solid var(--line);background:#fff;transition:background .16s}
+.brand-tile{display:flex;flex:0 0 auto;width:clamp(216px,23vw,390px);min-height:clamp(96px,9vw,140px);align-items:center;justify-content:center;flex-direction:column;padding:17px;border-right:1px solid var(--line);background:#fff;transition:background .16s}
 .brand-tile:hover{background:#f1f4e9}.brand-tile:focus-visible{outline-offset:-4px}
 .brand-tile img{display:block;max-width:85%;width:clamp(100px,14vw,200px);height:clamp(50px,5.8vw,79px);object-fit:contain}
 .creator-name{font-size:clamp(1.12rem,1.8vw,1.85rem);font-weight:600;letter-spacing:-.055em;text-align:center}
