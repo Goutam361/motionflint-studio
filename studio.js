@@ -226,7 +226,7 @@ form.addEventListener('submit', event => {
   const subject = data.get('type') + ' enquiry from ' + name;
   const message = 'Hi Motionflint,\n\n' + subject + '\n\n' + description + '\n\n' + name;
   if (event.submitter?.value === 'email') {
-    window.location.href = 'mailto:goutammohanty438@gmail.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
+    window.location.href = 'mailto:goutam@motionflint.com?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(message);
     form.querySelector('.form-feedback').textContent = 'Finish sending your brief in your email app.';
   } else {
     window.open(studioWhatsApp + '?text=' + encodeURIComponent(message), '_blank', 'noopener,noreferrer');
