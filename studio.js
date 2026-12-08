@@ -297,4 +297,16 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(min-width: 641px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
 
-
+function clearSectionHash() {
+  if (location.hash && document.getElementById(location.hash.slice(1))) {
+    history.replaceState(history.state, '', location.pathname + location.search);
+  }
+}
+window.addEventListener('hashchange', clearSectionHash);
+window.addEventListener('pageshow', () => {
+  const section = document.getElementById(location.hash.slice(1));
+  if (section) {
+    section.scrollIntoView({ behavior: 'instant' });
+    clearSectionHash();
+  }
+});
