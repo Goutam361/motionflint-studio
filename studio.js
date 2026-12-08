@@ -84,8 +84,8 @@ function startBrandStrip() {
   function sync() {
     cancelAnimationFrame(frame);
     button.textContent = paused ? 'Play scroll' : 'Pause scroll';
-    const focusedLink = strip.contains(document.activeElement) && document.activeElement !== openedLink;
-    if (paused || hovered || interacting || focusedLink || !visible || document.hidden || !loopWidth) return;
+    const browsing = !openedLink && (hovered || strip.matches(':focus-within'));
+    if (paused || browsing || interacting || !visible || document.hidden || !loopWidth) return;
     lastTime = 0;
     position = strip.scrollLeft % loopWidth;
     frame = requestAnimationFrame(advance);
@@ -114,10 +114,8 @@ function startBrandStrip() {
     clearTimeout(wheelTimer);
     wheelTimer = setTimeout(endInteraction, 500);
   } }, { passive: true });
-  strip.addEventListener('focusin', event => {
-    if (event.target !== openedLink) openedLink = null;
-    sync();
-  });
+  strip.addEventListener('focusin', sync);
+  strip.addEventListener('keydown', () => { openedLink = null; sync(); });
   strip.addEventListener('focusout', () => queueMicrotask(sync));
   motion.addEventListener('change', () => { paused = motion.matches; sync(); });
   function resumeAfterNavigation() {
