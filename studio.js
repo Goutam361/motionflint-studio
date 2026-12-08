@@ -1,3 +1,7 @@
+document.querySelectorAll('video').forEach(player => {
+  player.addEventListener('contextmenu', event => event.preventDefault());
+});
+
 const timelinePlayer = document.querySelector('.timeline-screen video');
 const timelinePlay = document.querySelector('.timeline-play');
 timelinePlay.hidden = false;
@@ -139,7 +143,6 @@ for (const button of editFilters) {
 }
 for (const link of document.querySelectorAll('.edit-link')) {
   link.addEventListener('click', event => {
-    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
     event.preventDefault();
     openPlayer({
       title: link.querySelector('h3').textContent,
@@ -147,7 +150,7 @@ for (const link of document.querySelectorAll('.edit-link')) {
       note: link.dataset.note,
       portrait: true,
       poster: link.querySelector('img').src,
-      src: link.href
+      src: link.dataset.src
     });
   });
 }
