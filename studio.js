@@ -67,6 +67,9 @@ function startBrandStrip() {
   let paused = motion.matches;
   let visible = false;
   let hovered = false;
+  let interacting = false;
+  let wheelTimer;
+  let openedLink = null;
   let frame = 0;
   let lastTime = 0;
   let position = 0;
@@ -81,22 +84,49 @@ function startBrandStrip() {
   function sync() {
     cancelAnimationFrame(frame);
     button.textContent = paused ? 'Play scroll' : 'Pause scroll';
-    if (paused || hovered || !visible || document.hidden || strip.matches(':focus-within') || !loopWidth) return;
+    const focusedLink = strip.contains(document.activeElement) && document.activeElement !== openedLink;
+    if (paused || hovered || interacting || focusedLink || !visible || document.hidden || !loopWidth) return;
     lastTime = 0;
     position = strip.scrollLeft % loopWidth;
     frame = requestAnimationFrame(advance);
   }
-  function pauseForBrowsing() { paused = true; sync(); }
+  function endInteraction() {
+    interacting = false;
+    sync();
+  }
   button.hidden = false;
   button.addEventListener('click', () => { paused = !paused; sync(); });
   strip.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; sync(); });
   strip.addEventListener('pointerleave', () => { hovered = false; sync(); });
-  strip.addEventListener('pointerdown', pauseForBrowsing);
-  strip.addEventListener('wheel', event => { if (event.deltaX || event.shiftKey) pauseForBrowsing(); }, { passive: true });
-  strip.addEventListener('focusin', sync);
+  strip.addEventListener('pointerdown', () => { interacting = true; sync(); });
+  window.addEventListener('pointerup', endInteraction);
+  window.addEventListener('pointercancel', endInteraction);
+  strip.addEventListener('click', event => {
+    openedLink = event.target.closest('a');
+    if (openedLink) {
+      hovered = false;
+      endInteraction();
+    }
+  });
+  strip.addEventListener('wheel', event => { if (event.deltaX || event.shiftKey) {
+    interacting = true;
+    sync();
+    clearTimeout(wheelTimer);
+    wheelTimer = setTimeout(endInteraction, 500);
+  } }, { passive: true });
+  strip.addEventListener('focusin', event => {
+    if (event.target !== openedLink) openedLink = null;
+    sync();
+  });
   strip.addEventListener('focusout', () => queueMicrotask(sync));
   motion.addEventListener('change', () => { paused = motion.matches; sync(); });
-  document.addEventListener('visibilitychange', sync);
+  function resumeAfterNavigation() {
+    if (openedLink) hovered = false;
+    endInteraction();
+  }
+  document.addEventListener('visibilitychange', resumeAfterNavigation);
+  window.addEventListener('focus', resumeAfterNavigation);
+  window.addEventListener('pageshow', resumeAfterNavigation);
   new ResizeObserver(() => { loopWidth = row.getBoundingClientRect().width; sync(); }).observe(row);
   new IntersectionObserver(([entry]) => { visible = entry.isIntersecting; sync(); }).observe(strip);
   sync();
