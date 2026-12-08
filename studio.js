@@ -102,37 +102,24 @@ startBrandStrip();
 const filmDialog = document.querySelector('#film-dialog');
 const briefDialog = document.querySelector('#brief-dialog');
 const video = filmDialog.querySelector('video');
-let filmRequest;
-let filmObjectUrl;
 
-async function openPlayer({title, category, note, portrait, poster, src}) {
-  const controller = new AbortController();
-  filmRequest = controller;
+function openPlayer({title, category, note, portrait, poster, src}) {
   filmDialog.querySelector('#film-title').textContent = title;
   filmDialog.querySelector('#film-type').textContent = category;
   const filmNote = filmDialog.querySelector('#film-note');
-  filmNote.textContent = 'Loading film…';
+  filmNote.textContent = note;
   filmDialog.classList.toggle('portrait-film', portrait);
   video.poster = poster;
   video.setAttribute('aria-label', title);
   filmDialog.showModal();
   document.body.classList.add('modal-open');
 
-  // Some static hosts ignore Range and return the whole MP4. A local blob lets
-  // the native controls seek anywhere in that response without another download.
-  let blob;
-  try {
-    const response = await fetch(src, {headers: {Range: 'bytes=0-0'}, signal: controller.signal});
-    if (response.status === 200) blob = await response.blob();
-    else await response.body?.cancel();
-  } catch {
-    // If the range probe fails, let the native player request the original URL.
-  }
-  if (controller.signal.aborted || !filmDialog.open || filmRequest !== controller) return;
-  filmObjectUrl = blob ? URL.createObjectURL(blob) : null;
-  video.src = filmObjectUrl || src;
-  filmNote.textContent = note;
-  video.play().catch(() => { /* Native playback controls remain available. */ });
+  video.src = src;
+  video.play().catch(error => {
+    if (filmDialog.open && error.name !== 'AbortError') {
+      filmNote.textContent = 'Press play in the video controls to start the film.';
+    }
+  });
 }
 const editFilters = document.querySelectorAll('[data-edit-filter]');
 const editCards = document.querySelectorAll('.edit-card');
@@ -174,12 +161,9 @@ document.querySelector('[data-reel]').addEventListener('click', () => openPlayer
 }));
 filmDialog.addEventListener('close', () => {
   if (filmDialog.open) return;
-  filmRequest?.abort();
   video.pause();
   video.removeAttribute('src');
   video.load();
-  if (filmObjectUrl) URL.revokeObjectURL(filmObjectUrl);
-  filmObjectUrl = null;
 });
 
 document.querySelectorAll('[data-brief]').forEach(link => link.addEventListener('click', event => {
