@@ -292,9 +292,20 @@ meetingForm.addEventListener('submit', async event => {
     meetingFeedback.textContent = 'Request sent for ' + when + '. Goutam will contact you to confirm.';
   } catch {
     const emailLink = document.createElement('a');
-    emailLink.href = 'mailto:goutammohanty438@gmail.com';
-    emailLink.textContent = 'email Goutam directly';
-    meetingFeedback.replaceChildren('We couldn’t confirm your submission. Try again or ', emailLink, '.');
+    const body = [
+      'Hi Goutam, I would like to request a meeting.',
+      '',
+      'Preferred time: ' + when,
+      'Name: ' + name,
+      'Email: ' + payload.get('email'),
+      'Phone: ' + phone,
+      'Project: ' + payload.get('Project')
+    ].join('\r\n');
+    emailLink.href = 'mailto:goutammohanty438@gmail.com?subject='
+      + encodeURIComponent(payload.get('_subject')) + '&body=' + encodeURIComponent(body);
+    emailLink.textContent = 'Open meeting email';
+    meetingFeedback.replaceChildren('Delivery unconfirmed. ', emailLink,
+      ' to open your details in your email app, then press Send.');
   } finally {
     meetingFields.disabled = false;
     refreshMeetingLimits();
