@@ -143,17 +143,22 @@ h2{font-size:clamp(3rem,4.25vw,6.25rem);font-weight:550}
 .studio-copy p + p { margin-top: 18px; }
 .studio-instagram {
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 16px;
+  align-items: center;
+  gap: 16px;
   margin-top: 32px;
-  padding-top: 20px;
-  border-top: 1px solid #555b4d;
-  font-size: 1rem;
+  padding: 18px 22px;
+  border: 1px solid var(--lime);
+  border-radius: 12px;
+  background: var(--lime);
+  color: var(--ink);
+  transition: background-color .18s ease, transform .18s ease;
 }
-.studio-instagram span { color: #c9cec3; }
-.studio-instagram strong { font-weight: 500; color: var(--lime); }
-.studio-instagram:hover strong { text-decoration: underline; text-underline-offset: 5px; }
+.instagram-icon { flex: 0 0 32px; }
+.instagram-copy { display: grid; gap: 2px; }
+.instagram-copy > span { font-size: .875rem; line-height: 1.4; }
+.instagram-copy strong { font-size: 1.125rem; font-weight: 700; line-height: 1.4; }
+.studio-instagram:hover { background: #e7ff99; transform: translateY(-2px); }
+.studio-instagram:focus-visible { outline: 3px solid white; outline-offset: 5px; }
 @media (max-width: 900px) {
   .studio-section { grid-template-columns: 1fr 1fr; }
   .studio-story { padding: 32px; }
