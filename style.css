@@ -64,6 +64,13 @@ h2{font-size:clamp(3rem,4.25vw,6.25rem);font-weight:550}
 .service-list summary::-webkit-details-marker{display:none}
 .disclosure{width:16px;height:16px;position:relative;flex:none}.disclosure::before,.disclosure::after{content:"";position:absolute;left:0;top:7px;width:16px;height:1.5px;background:var(--lime)}.disclosure::after{transform:rotate(90deg)}[open] .disclosure::after{transform:none}
 .service-list p{color:#d0d3c8;max-width:52ch;margin-bottom:1.5rem}
+.studio-photo {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin-top: clamp(24px, 3vw, 40px);
+  border-radius: 12px;
+}
 .studio-section{padding-block:clamp(65px,8vw,130px)}.studio-body{display:grid;grid-template-columns:1fr .85fr;gap:9%;align-items:center}.studio-body p+p{margin-top:1rem}.studio-body p{max-width:49ch;color:#45493f}
 .contact-section{background:var(--lime)}.contact-inner{display:flex;justify-content:space-between;align-items:center;gap:24px;padding-block:clamp(50px,6.2vw,110px)}.contact-inner h2{font-size:clamp(3.6rem,7vw,9rem)}.contact-actions{display:flex;align-items:flex-end;flex-direction:column;gap:12px}.email-link{font-size:.94rem;letter-spacing:-.015em}
 .footer{display:flex;align-items:center;justify-content:space-between;gap:1rem;padding-block:1.7rem}.footer .brand{font-size:1.35rem}.footer .brand img{width:26px}.footer>span{color:var(--grey);font-size:.81rem}
