@@ -291,3 +291,5 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
   .timeline-heading p { max-width: 39ch; font-size: .94rem; }
   .timeline-play-icon { width: 42px; height: 42px; }
 }
+
+@media(max-width:400px){.topbar .brand{font-size:1.2rem;gap:.3rem}.topbar .brand img{width:24px}.topbar .download-button{font-size:.7rem;padding:.5rem .65rem}.topbar .nav-end{gap:6px}}
