@@ -176,7 +176,7 @@ for (const link of document.querySelectorAll('.edit-link')) {
       title: link.querySelector('h3').textContent,
       category: link.querySelector('.edit-caption > span').textContent,
       note: link.dataset.note,
-      portrait: true,
+      portrait: !link.hasAttribute("data-landscape"),
       poster: link.querySelector('img').src,
       src: link.dataset.src
     });

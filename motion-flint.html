@@ -8,7 +8,7 @@
   <meta name="description" content="Motion Flint brings video and audio from supported links into Adobe Premiere Pro. Download free for Windows or macOS.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=product-page-1">
-  <link rel="stylesheet" href="motion-flint.css?v=5">
+  <link rel="stylesheet" href="motion-flint.css?v=6">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -26,9 +26,26 @@
         <h1 id="product-title">Motion <em>Flint.</em></h1>
         <p>Download video or audio from supported links straight into your Premiere Pro project.</p>
         <p class="product-steps">Paste a link · Choose a format · Trim &amp; import</p>
+        <video class="product-film" controls playsinline preload="none" poster="assets/mf-film.webp" src="assets/motionflint-film.mp4" aria-label="Motion Flint product film"></video>
       </div>
       <div class="product-visual"><img src="assets/motion-flint-panel.png" width="644" height="903" alt="Motion Flint panel showing a video preview, format options, trim controls, and Download and import button" fetchpriority="high"></div>
     </section>
+    <details id="bts">
+      <summary>Behind the scenes <span>8 stills</span></summary>
+      <div class="stills">
+        <a href="assets/mf-bts-1.png"><img loading="lazy" src="assets/mf-bts-1.png" alt="Layer timing in After Effects"></a>
+        <a href="assets/mf-bts-2.png"><img loading="lazy" src="assets/mf-bts-2.png" alt="Staggered animation layers"></a>
+        <a href="assets/mf-bts-3.png"><img loading="lazy" src="assets/mf-bts-3.png" alt="Compositing the video thumbnails"></a>
+        <a href="assets/mf-bts-4.png"><img loading="lazy" src="assets/mf-bts-4.png" alt="Animation curves in the graph editor"></a>
+        <a href="assets/mf-bts-5.png"><img loading="lazy" src="assets/mf-bts-5.png" alt="Timing the transitions"></a>
+        <a href="assets/mf-bts-6.png"><img loading="lazy" src="assets/mf-bts-6.png" alt="Premiere Pro sequence and audio mix"></a>
+        <a href="assets/mf-bts-7.png"><img loading="lazy" src="assets/mf-bts-7.png" alt="Animating the download buttons"></a>
+        <a href="assets/mf-bts-8.png"><img loading="lazy" src="assets/mf-bts-8.png" alt="Keyframes for the opening text"></a>
+      </div>
+    </details>
+    <script>
+      if (location.hash === '#bts') document.getElementById('bts').open = true;
+    </script>
   </main>
   <footer class="section footer"><a class="brand" href="index.html" aria-label="Motionflint home"><img src="assets/mark.svg" width="30" height="28" alt=""><span>Motionflint.</span></a><span>© 2026 Motionflint</span></footer>
   <section class="download-options" id="downloads" aria-label="Download Motion Flint">
