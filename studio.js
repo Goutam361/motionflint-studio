@@ -31,7 +31,7 @@ function stepFrame(offset) {
   currentFrame = (currentFrame + offset + frames.length) % frames.length;
   const key = frames[currentFrame];
   hero.dataset.frame = key;
-  heroImage.src = 'assets/hero-' + key + '.webp';
+  heroImage.src = 'assets/hero-' + key + '.webp?v=2';
   heroImage.alt = films[key].alt;
   hero.querySelector('[data-frame-title]').textContent = films[key].title;
   hero.querySelector('[data-current]').textContent = String(currentFrame + 1).padStart(2, '0');
