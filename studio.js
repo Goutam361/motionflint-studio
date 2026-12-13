@@ -18,24 +18,9 @@ timelinePlayer.addEventListener('ended', () => {
 });
 
 const films = {
-  redline: {
-    title: 'Redline',
-    category: 'Brand film',
-    alt: 'A vermilion racing coupe sweeping around a track at dusk',
-    note: 'A motorsport concept cut around the tension between a held frame and a sudden burst of speed.'
-  },
-  afterhours: {
-    title: 'After Hours',
-    category: 'Music video',
-    alt: 'A musician in blue haze with red light tracing his profile',
-    note: 'A music video study in shifting focus, saturated colour and cuts that land on the beat.'
-  },
-  offbeat: {
-    title: 'Offbeat',
-    category: 'Social edit',
-    alt: 'A sprinter running through the curved lanes of a sunlit terracotta track',
-    note: 'A sportswear concept. Track lines, long shadows and quick reframes set the pace for a short social cut.'
-  }
+  studio: { title: 'Studio', alt: 'Motion Flint editing desk with two monitors and a lit PC' },
+  panel: { title: 'Panel', alt: 'A clip preview inside the Motion Flint extension' },
+  timeline: { title: 'Timeline', alt: 'The Motion Flint film sequence in Premiere Pro' }
 };
 const hero = document.querySelector('.hero');
 const heroImage = hero.querySelector('.hero-image');
@@ -46,7 +31,7 @@ function stepFrame(offset) {
   currentFrame = (currentFrame + offset + frames.length) % frames.length;
   const key = frames[currentFrame];
   hero.dataset.frame = key;
-  heroImage.src = 'assets/' + key + '.webp';
+  heroImage.src = 'assets/hero-' + key + '.webp';
   heroImage.alt = films[key].alt;
   hero.querySelector('[data-frame-title]').textContent = films[key].title;
   hero.querySelector('[data-current]').textContent = String(currentFrame + 1).padStart(2, '0');
@@ -182,14 +167,8 @@ for (const link of document.querySelectorAll('.edit-link')) {
     });
   });
 }
-document.querySelector('[data-reel]').addEventListener('click', () => openPlayer({
-  title: 'Studio concept reel',
-  category: 'Motionflint / Concept reel',
-  note: 'Three original concept studies in picture, rhythm and sound.',
-  portrait: false,
-  poster: 'assets/redline.webp',
-  src: 'assets/studio-reel.mp4'
-}));
+const featuredFilm = document.querySelector('.edit-link[data-src="assets/motionflint-film.mp4"]');
+hero.querySelector('[data-reel]').addEventListener('click', () => featuredFilm.click());
 filmDialog.addEventListener('close', () => {
   if (filmDialog.open) return;
   video.pause();
