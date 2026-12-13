@@ -26,15 +26,28 @@ const hero = document.querySelector('.hero');
 const heroImage = hero.querySelector('.hero-image');
 const frames = Object.keys(films);
 let currentFrame = 0;
+const motion = matchMedia('(prefers-reduced-motion: reduce)');
+let slideTimer;
+function scheduleSlide() {
+  clearTimeout(slideTimer);
+  if (!document.hidden && !motion.matches) {
+    slideTimer = setTimeout(() => stepFrame(1), 2000);
+  }
+}
+document.addEventListener('visibilitychange', scheduleSlide);
+motion.addEventListener('change', scheduleSlide);
+scheduleSlide();
 
 function stepFrame(offset) {
   currentFrame = (currentFrame + offset + frames.length) % frames.length;
   const key = frames[currentFrame];
   hero.dataset.frame = key;
   heroImage.src = 'assets/hero-' + key + '.webp?v=2';
+  if (!motion.matches) heroImage.animate([{opacity: .55}, {opacity: 1}], {duration: 300});
   heroImage.alt = films[key].alt;
   hero.querySelector('[data-frame-title]').textContent = films[key].title;
   hero.querySelector('[data-current]').textContent = String(currentFrame + 1).padStart(2, '0');
+  scheduleSlide();
 }
 hero.querySelector('.prev').addEventListener('click', () => stepFrame(-1));
 hero.querySelector('.next').addEventListener('click', () => stepFrame(1));
@@ -42,14 +55,11 @@ hero.querySelector('.next').addEventListener('click', () => stepFrame(1));
 function startBrandStrip() {
   const strip = document.querySelector('#brand-strip');
   const row = strip.querySelector('.brand-row');
-  const button = document.querySelector('.brand-motion');
-  const motion = matchMedia('(prefers-reduced-motion: reduce)');
   const repeat = row.cloneNode(true);
   repeat.setAttribute('aria-hidden', 'true');
   repeat.querySelectorAll('a').forEach(link => { link.tabIndex = -1; });
   strip.append(repeat);
 
-  let paused = motion.matches;
   let visible = false;
   let hovered = false;
   let interacting = false;
@@ -68,9 +78,8 @@ function startBrandStrip() {
   }
   function sync() {
     cancelAnimationFrame(frame);
-    button.textContent = paused ? 'Play scroll' : 'Pause scroll';
     const browsing = !openedLink && (hovered || strip.matches(':focus-within'));
-    if (paused || browsing || interacting || !visible || document.hidden || !loopWidth) return;
+    if (motion.matches || browsing || interacting || !visible || document.hidden || !loopWidth) return;
     lastTime = 0;
     position = strip.scrollLeft % loopWidth;
     frame = requestAnimationFrame(advance);
@@ -79,8 +88,6 @@ function startBrandStrip() {
     interacting = false;
     sync();
   }
-  button.hidden = false;
-  button.addEventListener('click', () => { paused = !paused; sync(); });
   strip.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; sync(); });
   strip.addEventListener('pointerleave', () => { hovered = false; sync(); });
   strip.addEventListener('pointerdown', () => { interacting = true; sync(); });
@@ -102,7 +109,7 @@ function startBrandStrip() {
   strip.addEventListener('focusin', sync);
   strip.addEventListener('keydown', () => { openedLink = null; sync(); });
   strip.addEventListener('focusout', () => queueMicrotask(sync));
-  motion.addEventListener('change', () => { paused = motion.matches; sync(); });
+  motion.addEventListener('change', sync);
   function resumeAfterNavigation() {
     if (openedLink) hovered = false;
     endInteraction();

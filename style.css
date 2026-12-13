@@ -239,7 +239,6 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
 .personal-link:hover{text-decoration:underline;text-underline-offset:3px}
 .brand-section{padding-bottom:clamp(56px,7vw,105px)}
 .brand-heading{display:flex;align-items:center;justify-content:space-between;gap:14px;margin-bottom:12px}
-.brand-motion{flex:none;border:1px solid var(--line);background:transparent;border-radius:99px;padding:8px 14px;font-size:.88rem;cursor:pointer}
 .brand-credit{max-width:60ch;margin-bottom:clamp(20px,2.4vw,36px);color:var(--grey)}
 .brand-strip{display:flex;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;border-block:1px solid var(--line);background:#fff;scrollbar-width:none}
 .brand-row{display:flex;flex:none}
