@@ -27,11 +27,19 @@ const heroImage = hero.querySelector('.hero-image');
 const frames = Object.keys(films);
 let currentFrame = 0;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
+const tracks = hero.querySelectorAll('.slide-progress i');
+const slideDelay = 2000;
+let progress;
 let slideTimer;
 function scheduleSlide() {
   clearTimeout(slideTimer);
+  progress?.cancel();
+  tracks.forEach((track, i) => track.classList.toggle('played', i < currentFrame));
   if (!document.hidden && !motion.matches) {
-    slideTimer = setTimeout(() => stepFrame(1), 2000);
+    progress = tracks[currentFrame].animate(
+      [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], slideDelay
+    );
+    slideTimer = setTimeout(() => stepFrame(1), slideDelay);
   }
 }
 document.addEventListener('visibilitychange', scheduleSlide);
@@ -51,6 +59,27 @@ function stepFrame(offset) {
 }
 hero.querySelector('.prev').addEventListener('click', () => stepFrame(-1));
 hero.querySelector('.next').addEventListener('click', () => stepFrame(1));
+
+let swipeStart;
+hero.addEventListener('touchstart', event => {
+  swipeStart = event.touches.length === 1 && !event.target.closest('button') ? event.touches[0] : null;
+  if (swipeStart) {
+    clearTimeout(slideTimer);
+    progress?.pause();
+  }
+}, {passive:true});
+hero.addEventListener('touchend', event => {
+  const end = event.changedTouches[0];
+  if (swipeStart) {
+    const dx = end.clientX - swipeStart.clientX;
+    const dy = end.clientY - swipeStart.clientY;
+    if (Math.abs(dx) > Math.max(48, Math.abs(dy) * 1.5)) {
+      stepFrame(dx < 0 ? 1 : -1);
+    } else scheduleSlide();
+  } else scheduleSlide();
+  swipeStart = null;
+}, {passive:true});
+hero.addEventListener('touchcancel', () => { swipeStart = null; scheduleSlide(); });
 
 function startBrandStrip() {
   const strip = document.querySelector('#brand-strip');
@@ -147,7 +176,38 @@ function openPlayer({title, category, note, portrait, poster, src}) {
 }
 const editFilters = document.querySelectorAll('[data-edit-filter]');
 const editCards = document.querySelectorAll('.edit-card');
+let previewTimer;
+let preview;
+function stopPreview() {
+  clearTimeout(previewTimer);
+  if (!preview) return;
+  preview.pause();
+  preview.remove();
+  preview.removeAttribute('src');
+  preview.load();
+  preview = null;
+}
+function queuePreview(link) {
+  stopPreview();
+  if (motion.matches || navigator.connection?.saveData || document.hidden) return;
+  previewTimer = setTimeout(() => {
+    const clip = document.createElement('video');
+    preview = clip;
+    clip.className = 'edit-preview';
+    clip.muted = clip.playsInline = true;
+    clip.setAttribute('aria-hidden', 'true');
+    clip.src = 'assets/previews/' + link.dataset.src.split('/').pop();
+    clip.onplaying = () => clip.classList.add('ready');
+    clip.onended = () => { if (clip === preview) stopPreview(); };
+    link.querySelector('.edit-poster picture').after(clip);
+    clip.play().catch(() => { if (clip === preview) stopPreview(); });
+  }, 200);
+}
+document.addEventListener('visibilitychange', stopPreview);
+motion.addEventListener('change', stopPreview);
+
 function showEdits(filter) {
+  stopPreview();
   for (const button of editFilters) {
     button.setAttribute('aria-pressed', String(button.dataset.editFilter === filter));
   }
@@ -159,9 +219,22 @@ function showEdits(filter) {
 }
 showEdits('featured');
 for (const button of editFilters) {
-  button.addEventListener('click', () => showEdits(button.dataset.editFilter));
+  button.addEventListener('click', () => {
+    showEdits(button.dataset.editFilter);
+    if (!motion.matches) {
+      document.querySelectorAll('.edit-card:not([hidden])').forEach((card, i) => {
+        card.animate([{opacity:0, transform:'translateY(12px)'}, {opacity:1, transform:'none'}],
+          {duration:260, delay:Math.min(i,5)*35, easing:'ease-out', fill:'backwards'});
+      });
+    }
+  });
 }
 for (const link of document.querySelectorAll('.edit-link')) {
+  link.addEventListener('pointerenter', event => {
+    if (event.pointerType === 'mouse') queuePreview(link);
+  });
+  link.addEventListener('pointerleave', stopPreview);
+  link.addEventListener('click', stopPreview);
   link.addEventListener('click', event => {
     event.preventDefault();
     openPlayer({
