@@ -1,3 +1,4 @@
+.breakdown{display:block;width:min(100%,78dvh,840px);aspect-ratio:15/16;margin:18px auto;border-radius:12px;background:#111}
 .product-intro{min-width:0}
 .product-film{width:min(100%,480px);aspect-ratio:16/9;margin-top:24px;border-radius:12px;background:#111}
 #bts{width:90%;max-width:1600px;margin:24px auto;scroll-margin-top:85px}

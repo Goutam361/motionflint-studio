@@ -8,7 +8,7 @@
   <meta name="description" content="Motion Flint brings video and audio from supported links into Adobe Premiere Pro. Download free for Windows or macOS.">
   <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
   <link rel="stylesheet" href="style.css?v=product-page-1">
-  <link rel="stylesheet" href="motion-flint.css?v=6">
+  <link rel="stylesheet" href="motion-flint.css?v=7">
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -31,7 +31,8 @@
       <div class="product-visual"><img src="assets/motion-flint-panel.png" width="644" height="903" alt="Motion Flint panel showing a video preview, format options, trim controls, and Download and import button" fetchpriority="high"></div>
     </section>
     <details id="bts">
-      <summary>Behind the scenes <span>8 stills</span></summary>
+      <summary>Behind the scenes <span>0:44 video · 8 stills</span></summary>
+      <video class="breakdown" controls playsinline preload="none" poster="assets/mf-breakdown.webp" src="assets/mf-breakdown.mp4" aria-label="Motion Flint film with its editing timeline"></video>
       <div class="stills">
         <a href="assets/mf-bts-1.png"><img loading="lazy" src="assets/mf-bts-1.png" alt="Layer timing in After Effects"></a>
         <a href="assets/mf-bts-2.png"><img loading="lazy" src="assets/mf-bts-2.png" alt="Staggered animation layers"></a>
@@ -44,7 +45,17 @@
       </div>
     </details>
     <script>
-      if (location.hash === '#bts') document.getElementById('bts').open = true;
+      const bts = document.getElementById('bts');
+      if (location.hash === '#bts') bts.open = true;
+      bts.addEventListener('toggle', () => {
+        if (!bts.open) bts.querySelector('video').pause();
+      });
+      const players = document.querySelectorAll('video');
+      for (const player of players) {
+        player.addEventListener('play', () => {
+          for (const other of players) if (other !== player) other.pause();
+        });
+      }
     </script>
   </main>
   <footer class="section footer"><a class="brand" href="index.html" aria-label="Motionflint home"><img src="assets/mark.svg" width="30" height="28" alt=""><span>Motionflint.</span></a><span>© 2026 Motionflint</span></footer>
