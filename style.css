@@ -308,10 +308,3 @@ select{appearance:none;background:#fff url("data:image/svg+xml,%3Csvg xmlns='htt
 .round-control:active{transform:scale(.9)}
 @media(prefers-reduced-motion:reduce){.slide-progress{display:none}}
 @media(max-width:380px){.hero-caption .viewfinder,.hero-switch .slide-count{display:none}}
-
-@media(min-width:900px){
-  #motion-timeline{display:grid;grid-template-columns:1fr minmax(0,1.2fr);gap:5%;align-items:center}
-  #motion-timeline .timeline-heading{grid-template-columns:1fr;margin:0;gap:22px}
-  #motion-timeline p{max-width:38ch}
-}
-#motion-timeline .timeline-screen{width:min(100%,76dvh);margin:auto}
