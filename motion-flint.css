@@ -1,12 +1,5 @@
-.breakdown{display:block;width:min(100%,78dvh,840px);aspect-ratio:15/16;margin:18px auto;border-radius:12px;background:#111}
 .product-intro{min-width:0}
 .product-film{width:min(100%,480px);aspect-ratio:16/9;margin-top:24px;border-radius:12px;background:#111}
-#bts{width:90%;max-width:1600px;margin:24px auto;scroll-margin-top:85px}
-#bts summary{cursor:pointer;font-weight:700;font-size:1.2rem}
-#bts summary span{margin-left:10px;font-size:.85rem;font-weight:400}
-.stills{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,280px),1fr));gap:14px;margin-top:18px}
-.stills img{display:block;width:100%;aspect-ratio:16/9;object-fit:contain;background:#181818;border-radius:10px}
-.stills a:hover{outline:3px solid var(--lime);border-radius:10px}
 .product-nav{grid-template-columns:1fr auto 1fr}
 .product-nav .download-button{justify-self:end}
 .back-link{font-size:.94rem;font-weight:600}

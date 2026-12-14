@@ -2,20 +2,28 @@ document.querySelectorAll('video').forEach(player => {
   player.addEventListener('contextmenu', event => event.preventDefault());
 });
 
-const timelinePlayer = document.querySelector('.timeline-screen video');
-const timelinePlay = document.querySelector('.timeline-play');
-timelinePlay.hidden = false;
-timelinePlayer.controls = false;
-timelinePlay.addEventListener('click', () => {
-  timelinePlayer.controls = true;
-  timelinePlay.hidden = true;
-  timelinePlayer.focus();
-  timelinePlayer.play().catch(() => timelinePlayer.focus());
-});
-timelinePlayer.addEventListener('ended', () => {
-  timelinePlayer.controls = false;
-  timelinePlay.hidden = false;
-});
+for (const screen of document.querySelectorAll('.timeline-screen')) {
+  const player = screen.querySelector('video');
+  const play = screen.querySelector('.timeline-play');
+  play.hidden = false;
+  player.controls = false;
+  play.addEventListener('click', () => {
+    player.controls = true;
+    play.hidden = true;
+    player.focus();
+    player.play().catch(() => player.focus());
+  });
+  player.addEventListener('ended', () => {
+    player.controls = false;
+    play.hidden = false;
+  });
+}
+const filmsOnPage = document.querySelectorAll('video');
+for (const player of filmsOnPage) {
+  player.addEventListener('play', () => {
+    for (const other of filmsOnPage) if (other !== player) other.pause();
+  });
+}
 
 const films = {
   studio: { title: 'Studio', alt: 'Motion Flint editing desk with two monitors and a lit PC' },

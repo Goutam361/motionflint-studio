@@ -10,8 +10,8 @@
   <link rel="preload" as="font" href="assets/dm-sans.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="font" href="assets/instrument-serif.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hero-studio.webp?v=2">
-  <link rel="stylesheet" href="style.css?v=preview1">
-  <script src="studio.js?v=preview1" defer></script>
+  <link rel="stylesheet" href="style.css?v=timelines2">
+  <script src="studio.js?v=timelines2" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -55,7 +55,7 @@
               <div class="poster edit-poster"><picture><source srcset="assets/motionflint-cover.png" width="1122" height="1402"><img src="assets/mf-wide.webp" width="1920" height="1080" alt=""></picture><span class="clip-duration">0:44</span><span class="project-play" aria-hidden="true"><span class="triangle"></span></span></div>
               <div class="edit-caption"><h3>Motion Flint</h3><span>Product film</span></div>
             </button>
-            <a class="timeline-link" href="motion-flint.html#bts">Watch the edit &amp; timeline &rarr;</a>
+            <a class="timeline-link" href="#motion-timeline">Watch the edit &amp; timeline &rarr;</a>
           </article>
           <article class="edit-card" data-edit-group="explainer" data-featured>
             <button type="button" class="project-link edit-link" aria-haspopup="dialog" data-src="assets/work/home-loan.mp4" data-note="A spoken explanation of loan repayments, illustrated with figures and comparison graphics.">
@@ -148,6 +148,20 @@
           <button hidden type="button" class="timeline-play" aria-label="Play the home loan editing timeline">
             <span class="timeline-play-icon" aria-hidden="true">&#9654;</span>
             <span>Watch the timeline</span> <small>0:53</small>
+          </button>
+        </div>
+      </section>
+      <section class="timeline-feature" id="motion-timeline" aria-labelledby="motion-timeline-title">
+        <header class="timeline-heading">
+          <div class="eyebrow"><span class="splice-ticks" aria-hidden="true"><i></i><i></i><i></i></span>Behind the edit</div>
+          <h2 id="motion-timeline-title">Motion Flint <em>timeline.</em></h2>
+          <p>Watch the finished film and the editing timeline play in sync.</p>
+        </header>
+        <div class="timeline-screen">
+          <video controls controlslist="nodownload" playsinline preload="none" width="1500" height="1600" poster="assets/mf-breakdown.webp" aria-labelledby="motion-timeline-title" src="assets/mf-breakdown.mp4"></video>
+          <button hidden type="button" class="timeline-play" aria-label="Play the Motion Flint editing timeline">
+            <span class="timeline-play-icon" aria-hidden="true">&#9654;</span>
+            <span>Watch the timeline</span> <small>0:44</small>
           </button>
         </div>
       </section>
