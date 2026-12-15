@@ -107,6 +107,7 @@ function startBrandStrip() {
   let hovered = false;
   let interacting = false;
   let wheelTimer;
+  let manualTimer;
   let openedLink = null;
   let frame = 0;
   let lastTime = 0;
@@ -122,7 +123,7 @@ function startBrandStrip() {
   function sync() {
     cancelAnimationFrame(frame);
     const browsing = !openedLink && (hovered || strip.matches(':focus-within'));
-    if (motion.matches || browsing || interacting || !visible || document.hidden || !loopWidth) return;
+    if (manualTimer || motion.matches || browsing || interacting || !visible || document.hidden || !loopWidth) return;
     lastTime = 0;
     position = strip.scrollLeft % loopWidth;
     frame = requestAnimationFrame(advance);
@@ -130,6 +131,16 @@ function startBrandStrip() {
   function endInteraction() {
     interacting = false;
     sync();
+  }
+  for (const button of document.querySelectorAll('.brand-controls button')) {
+    button.addEventListener('click', () => {
+      clearTimeout(manualTimer);
+      manualTimer = setTimeout(() => { manualTimer = null; sync(); }, 3500);
+      sync();
+      const step = row.firstElementChild.getBoundingClientRect().width;
+      const index = Math.round(strip.scrollLeft / step) + (button.classList.contains('prev') ? -1 : 1);
+      strip.scrollLeft = (index * step + loopWidth) % loopWidth;
+    });
   }
   strip.addEventListener('pointerenter', event => { hovered = event.pointerType === 'mouse'; sync(); });
   strip.addEventListener('pointerleave', () => { hovered = false; sync(); });
@@ -399,7 +410,7 @@ document.addEventListener('keydown', event => {
     menuButton.focus();
   }
 });
-matchMedia('(min-width: 641px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
+matchMedia('(min-width: 981px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
 
 function clearSectionHash() {
   if (location.hash && document.getElementById(location.hash.slice(1))) {
