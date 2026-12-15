@@ -26,7 +26,7 @@ for (const player of filmsOnPage) {
 }
 
 const films = {
-  editor: { src: 'assets/hero-editor.png', title: 'Edit suite', alt: 'An editor cutting astronaut footage at a desk by a window' },
+  editor: { src: 'assets/hero-coastal-edit.webp', title: 'Edit suite', alt: 'An editor reviewing coastal footage at a desk by a window' },
   sequence: { src: 'assets/hero-sequence.webp', title: 'Timeline', alt: 'Close-up of purple video clips and green audio tracks on an editing timeline' }
 };
 const hero = document.querySelector('.hero');
