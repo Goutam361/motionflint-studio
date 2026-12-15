@@ -41,23 +41,35 @@ for (const key of frames.slice(1)) {
 }
 let currentFrame = 0;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
-const tracks = hero.querySelectorAll('.slide-progress i');
+const cuts = [...hero.querySelectorAll('.cuts button')];
+const transport = hero.querySelector('.transport');
+const playhead = hero.querySelector('.playhead');
 const slideDelay = 2000;
+let paused = motion.matches;
 let progress;
 let slideTimer;
 function scheduleSlide() {
   clearTimeout(slideTimer);
   progress?.cancel();
-  tracks.forEach((track, i) => track.classList.toggle('played', i < currentFrame));
-  if (!document.hidden && !motion.matches) {
-    progress = tracks[currentFrame].animate(
-      [{transform:'scaleX(0)'}, {transform:'scaleX(1)'}], slideDelay
-    );
+  cuts.forEach((cut, i) => cut.setAttribute('aria-pressed', String(i === currentFrame)));
+  transport.setAttribute('aria-label', paused ? 'Play slideshow' : 'Pause slideshow');
+  transport.classList.toggle('paused', paused);
+  const left = currentFrame * 100 / frames.length + '%';
+  playhead.style.left = left;
+  if (!document.hidden && !paused) {
+    if (!motion.matches) {
+      progress = playhead.animate([{left}, {left:(currentFrame + 1) * 100 / frames.length + '%'}], slideDelay);
+    }
     slideTimer = setTimeout(() => stepFrame(1), slideDelay);
   }
 }
+transport.addEventListener('click', () => {
+  paused = !paused;
+  scheduleSlide();
+});
+cuts.forEach((cut, i) => cut.addEventListener('click', () => stepFrame(i - currentFrame)));
 document.addEventListener('visibilitychange', scheduleSlide);
-motion.addEventListener('change', scheduleSlide);
+motion.addEventListener('change', () => { paused = motion.matches; scheduleSlide(); });
 scheduleSlide();
 
 function stepFrame(offset) {
@@ -412,16 +424,46 @@ document.addEventListener('keydown', event => {
 });
 matchMedia('(min-width: 981px)').addEventListener('change', event => { if (event.matches) setMenu(false); });
 
+const breakdowns = document.querySelector('#breakdowns');
+const pickers = breakdowns.querySelectorAll('.project-picker button');
+function selectTimeline(id) {
+  for (const picker of pickers) {
+    const panel = document.getElementById(picker.getAttribute('aria-controls'));
+    const selected = panel.id === id;
+    picker.setAttribute('aria-pressed', String(selected));
+    if (!selected) panel.querySelector('video').pause();
+    panel.hidden = !selected;
+  }
+}
+for (const picker of pickers) {
+  picker.addEventListener('click', () => selectTimeline(picker.getAttribute('aria-controls')));
+}
+function openTimeline(hash) {
+  if (hash !== '#motion-timeline' && hash !== '#edit-timeline') return false;
+  selectTimeline(hash.slice(1));
+  breakdowns.scrollIntoView({block:'start'});
+  return true;
+}
+selectTimeline(location.hash === '#motion-timeline' ? 'motion-timeline' : 'edit-timeline');
+document.querySelectorAll('.timeline-link').forEach(link => {
+  link.addEventListener('click', event => {
+    if (event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    openTimeline(link.hash);
+    breakdowns.querySelector('[aria-pressed=true]').focus({preventScroll:true});
+  });
+});
+
 function clearSectionHash() {
   if (location.hash && document.getElementById(location.hash.slice(1))) {
     history.replaceState(history.state, '', location.pathname + location.search);
   }
 }
-window.addEventListener('hashchange', clearSectionHash);
+window.addEventListener('hashchange', () => { openTimeline(location.hash); clearSectionHash(); });
 window.addEventListener('pageshow', () => {
   const section = document.getElementById(location.hash.slice(1));
   if (section) {
-    section.scrollIntoView({ behavior: 'instant' });
+    if (!openTimeline(location.hash)) section.scrollIntoView({ behavior: 'instant' });
     clearSectionHash();
   }
 });

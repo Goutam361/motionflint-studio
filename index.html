@@ -11,7 +11,8 @@
   <link rel="preload" as="font" href="assets/instrument-serif.woff2" type="font/woff2" crossorigin>
   <link rel="preload" as="image" href="assets/hero-navy.webp">
   <link rel="stylesheet" href="style.css?v=profile1">
-  <script src="studio.js?v=profile1" defer></script>
+  <link rel="stylesheet" href="portfolio.css?v=1">
+  <script src="studio.js?v=portfolio1" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#content">Skip to content</a>
@@ -19,29 +20,44 @@
     <div class="nav-shell">
       <a class="brand" href="#top" aria-label="Motionflint home"><img src="assets/mark.svg" width="37" height="34" alt=""><span>Motionflint<span class="brand-period">.</span></span></a>
       <nav class="main-nav" aria-label="Main navigation"><a href="#work">Work</a><a href="#brands">Brands</a><a href="#services">Services</a><a href="#studio">About me</a><a href="#meeting">Connect with me</a></nav>
-      <div class="nav-end"><a class="download-button" href="motion-flint.html" aria-label="Explore and download Motion Flint for Windows and macOS">Download Motionflint</a><button class="menu-button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button></div>
+      <div class="nav-end"><a class="download-button" href="motion-flint.html" aria-label="Explore and download Motion Flint for Windows and macOS"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M8 1v10m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>Download Motionflint</a><button class="menu-button" aria-label="Open navigation" aria-controls="mobile-nav" aria-expanded="false"><span></span><span></span></button></div>
     </div>
     <nav id="mobile-nav" hidden aria-label="Mobile navigation"><a href="#work">Work</a><a href="#brands">Brands</a><a href="#services">Services</a><a href="#studio">About me</a><a href="#meeting">Connect with me</a></nav>
   </header>
   <main id="content">
     <section class="hero" id="top" aria-labelledby="intro-title">
-      <img class="hero-image" src="assets/hero-navy.webp" alt="An editor in a navy T-shirt reviewing astronaut footage" width="1674" height="940" fetchpriority="high">
-      <div class="hero-shade"></div>
-      <div class="slide-progress" aria-hidden="true"><i></i><i></i><i></i></div>
       <div class="hero-body">
         <div class="eyebrow hero-eyebrow"><span class="splice-ticks" aria-hidden="true"><i></i><i></i><i></i></span>Independent editing studio</div>
         <h1 id="intro-title">Stories in<br><em>motion.</em></h1>
-        <p>We cut brand films, music videos and social edits<br class="desktop-break"> with rhythm, texture and feeling.</p>
+        <p>I’m Goutam, a video editor at Clipsby and the creator of Motionflint. I cut brand films, explainers and creator reels.</p>
         <div class="hero-actions"><button class="button reel-button" data-reel><span class="triangle" aria-hidden="true"></span>Watch Motion Flint</button><a href="#work">View work <span aria-hidden="true">↓</span></a></div>
       </div>
-      <div class="hero-caption"><span class="viewfinder" aria-hidden="true"></span><span><span class="frame-prefix">In frame <b>/</b> </span><strong data-frame-title>Edit suite</strong></span></div>
-      <div class="hero-switch" role="group" aria-label="Editing studio photos"><span class="slide-count"><b data-current>01</b> / 03</span><button class="round-control prev" aria-label="Previous studio image"></button><button class="round-control next" aria-label="Next studio image"></button></div>
+      <div class="viewer">
+        <div class="monitor">
+          <img class="hero-image" src="assets/hero-navy.webp" alt="An editor in a navy T-shirt reviewing astronaut footage" width="1674" height="940" fetchpriority="high">
+          <div class="hero-caption"><span class="viewfinder" aria-hidden="true"></span><strong data-frame-title>Edit suite</strong></div>
+          <div class="hero-switch" role="group" aria-label="Editing studio photos">
+            <span class="slide-count"><b data-current>01</b> / 03</span>
+            <button class="round-control prev" aria-label="Previous studio image"></button>
+            <button class="round-control next" aria-label="Next studio image"></button>
+          </div>
+        </div>
+        <div class="frame-rail">
+          <button class="transport" type="button" aria-label="Pause slideshow"></button>
+          <div class="cuts" role="group" aria-label="Choose a studio image">
+            <button aria-label="Edit suite" aria-pressed="true"></button>
+            <button aria-label="Timeline" aria-pressed="false"></button>
+            <button aria-label="Colour grading" aria-pressed="false"></button>
+            <span class="playhead" aria-hidden="true"></span>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="section work-section" id="work" aria-labelledby="work-title">
       <div class="work-head">
-        <div><div class="eyebrow section-label"><span class="section-dash"></span>Goutam’s portfolio</div><h2 id="work-title">Selected <em>work.</em></h2></div>
-        <div class="filters edit-filters" role="group" aria-label="Filter portfolio videos"><button type="button" data-edit-filter="featured" aria-pressed="true">Featured</button><button type="button" data-edit-filter="all" aria-pressed="false">All 14 edits</button><button type="button" data-edit-filter="product" aria-pressed="false">Product stories</button><button type="button" data-edit-filter="explainer" aria-pressed="false">Explainers</button><button type="button" data-edit-filter="creator" aria-pressed="false">Creator &amp; BTS</button></div>
+        <div><div class="eyebrow section-label"><span class="section-dash"></span>Portfolio  /  14 edits</div><h2 id="work-title">Selected <em>work.</em></h2></div>
+        <div class="filters edit-filters" role="group" aria-label="Filter portfolio videos"><button type="button" data-edit-filter="featured" aria-pressed="true">Featured</button><button type="button" data-edit-filter="all" aria-pressed="false">All</button><button type="button" data-edit-filter="product" aria-pressed="false">Product stories</button><button type="button" data-edit-filter="explainer" aria-pressed="false">Explainers</button><button type="button" data-edit-filter="creator" aria-pressed="false">Creator &amp; BTS</button></div>
       </div>
       <div class="edit-grid">
           <article class="edit-card" data-edit-group="product" data-featured>
@@ -137,6 +153,14 @@
             </button>
           </article>
       </div>
+      <div id="breakdowns">
+        <div class="breakdown-head">
+          <h2>Behind the <em>edit.</em></h2>
+          <div class="project-picker" role="group" aria-label="Choose a timeline">
+            <button aria-controls="edit-timeline" aria-pressed="true">Home loan</button>
+            <button aria-controls="motion-timeline" aria-pressed="false">Motion Flint</button>
+          </div>
+        </div>
       <section class="timeline-feature" id="edit-timeline" aria-labelledby="timeline-title">
         <header class="timeline-heading">
           <div class="eyebrow"><span class="splice-ticks" aria-hidden="true"><i></i><i></i><i></i></span>Behind the edit</div>
@@ -163,6 +187,7 @@
           </button>
         </div>
       </section>
+      </div>
     </section>
 
     <section class="brand-section" id="brands" aria-labelledby="brands-title">
@@ -174,7 +199,7 @@
             <button class="round-control next" aria-label="Next brands and creators" aria-controls="brand-strip"></button>
           </div>
         </div>
-        <p class="brand-credit">These projects came to me through the teams I worked with. I handled the editing from raw footage to final delivery.</p>
+        <p class="brand-credit">Through the teams I’ve worked with, I’ve edited projects for these brands and creators, from raw footage to final delivery.</p>
       </div>
       <div class="brand-strip" id="brand-strip" role="region" aria-labelledby="brands-title">
         <div class="brand-row">
@@ -196,7 +221,7 @@
 
     <section class="service-section" id="services" aria-labelledby="services-title">
       <div class="section split-layout">
-        <div><div class="eyebrow section-label"><span class="section-dash"></span>Services</div><h2 id="services-title">In the <br><em>edit suite.</em></h2></div>
+        <div><div class="eyebrow section-label"><span class="section-dash"></span>Services</div><h2 id="services-title">What I <em>do.</em></h2></div>
         <div class="service-list">
           <details open><summary>Creator reels &amp; captions<span class="disclosure"></span></summary><p>We cut talking-head footage around the strongest opening line. Hinglish and English captions follow the speaker’s phrasing, with a spelling and timing pass before the vertical export.</p></details>
           <details><summary>Finance &amp; data explainers<span class="disclosure"></span></summary><p>A changing number is easier to follow when you can see it move. We pair the voiceover with animated counters, labelled charts and split-screen comparisons, timed to the words that explain them.</p></details>
@@ -260,9 +285,9 @@
     <section class="contact-section" id="contact" aria-labelledby="contact-title">
       <div class="section contact-inner">
         <div class="contact-intro">
-          <div class="eyebrow section-label"><span class="section-dash"></span>Work with us</div>
+          <div class="eyebrow section-label"><span class="section-dash"></span>Get in touch</div>
           <h2 id="contact-title">Your next <em>cut.</em></h2>
-          <p>Have footage, a script or just an idea? Send us your brief, or pick a time to talk it through.</p>
+          <p>Have footage, a script or just an idea? Send me your brief or pick a time to talk it through.</p>
           <div class="contact-actions">
             <a href="mailto:goutam@motionflint.com" class="button contact-button" data-brief>Start a project <span aria-hidden="true">↗</span></a>
             <a class="email-link" href="mailto:goutam@motionflint.com">goutam@motionflint.com</a>
@@ -272,7 +297,7 @@
         </div>
         <form id="meeting" class="meeting-card" aria-labelledby="meeting-title" method="post" action="https://api.web3forms.com/submit">
           <h3 id="meeting-title">Connect with me</h3>
-          <p>Choose a time in India Standard Time (UTC+5:30). Goutam will get in touch to confirm.</p>
+          <p>Choose a time in India Standard Time (UTC+5:30). I’ll get in touch to confirm.</p>
           <input type="hidden" name="access_key" value="d5f1cf26-f312-4735-8190-fc179db8de07">
           <input type="hidden" name="subject" value="Motionflint | New meeting request">
           <input type="hidden" name="Timezone" value="India Standard Time (UTC+05:30)">
@@ -296,7 +321,7 @@
       </div>
     </section>
   </main>
-  <footer class="section footer"><a class="brand" href="#top" aria-label="Motionflint home"><img src="assets/mark.svg" width="30" height="28" alt=""><span>Motionflint.</span></a><span>© 2026 Motionflint</span><a href="https://wa.me/917853860024" target="_blank" rel="noopener noreferrer">WhatsApp</a></footer>
+  <footer class="section footer"><a class="brand" href="#top" aria-label="Motionflint home"><img src="assets/mark.svg" width="30" height="28" alt=""><span>Motionflint.</span></a><span>© 2026 Motionflint</span><a href="https://wa.me/917853860024" target="_blank" rel="noopener noreferrer">WhatsApp</a><a href="#top">Back to top ↑</a></footer>
   <dialog class="film-dialog" id="film-dialog" aria-labelledby="film-title"><button class="close-button" aria-label="Close player" data-close></button><div class="film-player"><video controls controlslist="nodownload" playsinline preload="none" aria-label="Motion Flint product film"></video></div><div class="film-details"><div><div class="eyebrow" id="film-type"></div><h2 id="film-title"></h2></div><p id="film-note"></p></div></dialog>
   <dialog class="brief-dialog" id="brief-dialog" aria-labelledby="brief-title"><button class="close-button" aria-label="Close project enquiry" data-close></button><div class="eyebrow section-label"><span class="section-dash"></span>Project enquiry</div><h2 id="brief-title">Start a <em>project.</em></h2><p>Tell us about your edit. Choose how you’d like to send your brief.</p>
     <form id="brief-form"><label for="brief-name">Your name</label><input id="brief-name" name="name" autocomplete="name" required maxlength="100" placeholder="Name or studio"><label for="brief-type">Project type</label><select id="brief-type" name="type"><option>Brand film</option><option>Music video</option><option>Social edit</option><option>Talking-head reel &amp; captions</option><option>Finance or data explainer</option><option>Something else</option></select><label for="brief-description">Project details</label><textarea id="brief-description" name="description" rows="3" required maxlength="1600" placeholder="What are you making? Include your timeline if you have one."></textarea><div class="brief-actions"><button class="button" type="submit" value="whatsapp">Open WhatsApp</button><button class="button secondary" type="submit" value="email">Open email</button></div><p class="form-feedback" role="status"></p></form>
