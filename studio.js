@@ -26,18 +26,17 @@ for (const player of filmsOnPage) {
 }
 
 const films = {
-  sequence: { title: 'Timeline', alt: 'Close-up of purple video clips and green audio tracks on an editing timeline' },
-  edit: { title: 'Edit suite', alt: 'An editor reviewing a desert scene on a widescreen monitor' },
-  colour: { title: 'Colour grading', alt: 'Trackballs and dials on a colour grading console in window light' }
+  editor: { src: 'assets/hero-editor.png', title: 'Edit suite', alt: 'An editor cutting astronaut footage at a desk by a window' },
+  sequence: { src: 'assets/hero-sequence.webp', title: 'Timeline', alt: 'Close-up of purple video clips and green audio tracks on an editing timeline' }
 };
 const hero = document.querySelector('.hero');
 const heroImage = hero.querySelector('.hero-image');
 const frames = Object.keys(films);
-const frameUrl = key => 'assets/hero-' + key + '.webp';
+
 for (const key of frames.slice(1)) {
   const image = new Image();
   image.fetchPriority = 'low';
-  image.src = frameUrl(key);
+  image.src = films[key].src;
 }
 let currentFrame = 0;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
@@ -64,7 +63,7 @@ function stepFrame(offset) {
   currentFrame = (currentFrame + offset + frames.length) % frames.length;
   const key = frames[currentFrame];
   hero.dataset.frame = key;
-  heroImage.src = frameUrl(key);
+  heroImage.src = films[key].src;
   if (!motion.matches) heroImage.animate([{opacity: .55}, {opacity: 1}], {duration: 300});
   heroImage.alt = films[key].alt;
   hero.querySelector('[data-frame-title]').textContent = films[key].title;
