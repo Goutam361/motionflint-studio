@@ -27,7 +27,8 @@ for (const player of filmsOnPage) {
 
 const films = {
   editor: { src: 'assets/hero-navy.webp', title: 'Edit suite', alt: 'An editor in a navy T-shirt reviewing astronaut footage' },
-  sequence: { src: 'assets/hero-sequence.webp', title: 'Timeline', alt: 'Close-up of purple video clips and green audio tracks on an editing timeline' }
+  sequence: { src: 'assets/hero-fjord.webp', title: 'Timeline', alt: 'Editing timeline beneath a sailboat framed by snowy mountains' },
+  food: { src: 'assets/hero-food.webp', title: 'Colour grading', alt: 'Colour wheels beside a shot of a chef grating cheese over pasta' }
 };
 const hero = document.querySelector('.hero');
 const heroImage = hero.querySelector('.hero-image');
