@@ -26,13 +26,19 @@ for (const player of filmsOnPage) {
 }
 
 const films = {
-  studio: { title: 'Studio', alt: 'Motion Flint editing desk with two monitors and a lit PC' },
-  panel: { title: 'Panel', alt: 'A clip preview inside the Motion Flint extension' },
-  timeline: { title: 'Timeline', alt: 'The Motion Flint film sequence in Premiere Pro' }
+  sequence: { title: 'Timeline', alt: 'Close-up of purple video clips and green audio tracks on an editing timeline' },
+  edit: { title: 'Edit suite', alt: 'An editor reviewing a desert scene on a widescreen monitor' },
+  colour: { title: 'Colour grading', alt: 'Trackballs and dials on a colour grading console in window light' }
 };
 const hero = document.querySelector('.hero');
 const heroImage = hero.querySelector('.hero-image');
 const frames = Object.keys(films);
+const frameUrl = key => 'assets/hero-' + key + '.webp';
+for (const key of frames.slice(1)) {
+  const image = new Image();
+  image.fetchPriority = 'low';
+  image.src = frameUrl(key);
+}
 let currentFrame = 0;
 const motion = matchMedia('(prefers-reduced-motion: reduce)');
 const tracks = hero.querySelectorAll('.slide-progress i');
@@ -58,7 +64,7 @@ function stepFrame(offset) {
   currentFrame = (currentFrame + offset + frames.length) % frames.length;
   const key = frames[currentFrame];
   hero.dataset.frame = key;
-  heroImage.src = 'assets/hero-' + key + '.webp?v=2';
+  heroImage.src = frameUrl(key);
   if (!motion.matches) heroImage.animate([{opacity: .55}, {opacity: 1}], {duration: 300});
   heroImage.alt = films[key].alt;
   hero.querySelector('[data-frame-title]').textContent = films[key].title;
